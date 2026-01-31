@@ -1,20 +1,16 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { LoginForm } from './components/LoginForm';
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { Home } from './components/Home';
 
-export default function App() {
+const App = () => {
+  const [user, setUser] = React.useState<string | null>(null);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView>
+      {user == null ? <LoginForm onLoginSuccess={setUser} /> : <Home user={user} />}
+    </SafeAreaView>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
